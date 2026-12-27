@@ -1,0 +1,21 @@
+pipeline {
+    agent any
+    stages {
+        stage('Install') {
+            steps {
+                sh 'python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt'
+            }
+        }
+        stage('Test') {
+            steps {
+                sh '.venv/bin/python -c "from ncclient import manager" && .venv/bin/python -m unittest -v'
+            }
+        }
+        stage('Package') {
+            steps {
+                sh 'git archive --format=zip -o L1Bot-build.zip HEAD'
+                archiveArtifacts artifacts: 'L1Bot-build.zip', fingerprint: true
+            }
+        }
+    }
+}

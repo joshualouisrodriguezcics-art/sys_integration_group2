@@ -1,0 +1,7 @@
+!change1 GigabitEthernet1/0/1 "Uplink to Core"
+!change2 Loopback10 10.10.10.1 255.255.255.255
+!change3 GigabitEthernet1/0/1 down
+!change3 GigabitEthernet1/0/1 down
+!change3 GigabitEthernet1/0/1 up
+!change2 Loopback10 10.10.10.1 255.0.255.0
+!quit
